@@ -14,7 +14,7 @@ import {
 
 const AboutSection = () => {
   const skills = [
-    "C/C++", "Java", "Python", "HTML5", "CSS3", "Tailwind", "JavaScript", "React", "Node.js", "MongoDB", "MySQL", "SQL","Fultter", "Data Structures", "Algorithms", "OOPs", "Git, GitHub", "REST APIs","DevOps", "MERN Stack", "Agile Methodologies", "Problem Solving"
+    "C/C++", "Java", "Python", "HTML5", "CSS3", "Tailwind", "JavaScript", "React", "Node.js", "MongoDB", "MySQL", "SQL","React Native", "Data Structures", "Algorithms", "OOPs", "Git, GitHub", "REST APIs","DevOps", "MERN Stack", "Agile Methodologies", "Problem Solving"
   ]
 
   const interests = [
