@@ -33,7 +33,7 @@ const CertificatesSection = () => {
     },
     {
       id: 4,
-      title: "200+ Coding Problems Solved",
+      title: "250+ Coding Problems Solved",
       issuer: "GeeksforGeeks & LeetCode",
       issueDate: "Ongoing",
       expiryDate: "No Expiry",

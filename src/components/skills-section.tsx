@@ -209,7 +209,7 @@ const SkillsSection = () => {
           </Card>
           <Card className="text-center">
             <CardContent className="p-6">
-              <div className="text-3xl font-bold text-primary mb-2">200+</div>
+              <div className="text-3xl font-bold text-primary mb-2">250+</div>
               <div className="text-muted-foreground">Coding Problems Solved</div>
             </CardContent>
           </Card>

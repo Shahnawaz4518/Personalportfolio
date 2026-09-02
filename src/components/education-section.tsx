@@ -13,11 +13,11 @@ const EducationSection = () => {
       institution: "Lokmanya Tilak College of Engineering",
       location: "Mumbai, Maharashtra",
       period: "2021 - 2025",
-      gpa: "CGPA: 7.31/10",
+      gpa: "CGPA: 7.3/10",
       description: "Currently pursuing Bachelor's degree in Computer Engineering from Mumbai University. Focused on building strong foundation in computer science fundamentals and practical software development skills.",
       achievements: [
         "Active participant in coding competitions and hackathons",
-        "Solved 200+ problems on GFG and LeetCode",
+        "Solved 250+ problems on GFG and LeetCode",
         "Attended HackOverflow Hackathon showcasing problem-solving skills",
         "Strong academic performance with consistent grades"
       ],

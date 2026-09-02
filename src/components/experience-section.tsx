@@ -126,7 +126,7 @@ const ExperienceSection = () => {
                     </span>
                     <span className="flex items-center gap-1.5">
                       <Calendar className="w-4 h-4" />
-                      Nov 2025 – Present
+                      DEC 2025 – Present
                     </span>
                   </div>
                 </div>

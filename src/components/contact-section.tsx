@@ -25,7 +25,7 @@ import {
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: "",
-    email: "shahnawaz6499@gmail.com",
+    email: "shahnawazkhan251200@gmail.com",
     subject: "",
     message: ""
   })
@@ -36,8 +36,8 @@ const ContactSection = () => {
     {
       icon: <Mail className="w-5 h-5" />,
       label: "Email",
-      value: "shahnawaz6499@gmail.com",
-      link: "mailto:shahnawaz6499@gmail.com",
+      value: "shahnawazkhan251200@gmail.com",
+      link: "mailto:shahnawazkhan251200@gmail.com",
       type: "email"
     },
     {
@@ -104,7 +104,7 @@ const ContactSection = () => {
 
     setTimeout(() => {
       setIsSubmitting(false)
-      setFormData({ name: "", email: "shahnawaz6499@gmail.com", subject: "", message: "" })
+      setFormData({ name: "", email: "shahnawazkhan251200@gmail.com", subject: "", message: "" })
     }, 2000)
   }
 
@@ -144,7 +144,7 @@ const ContactSection = () => {
               <CardContent>
                 <form
                   onSubmit={handleSubmit}
-                  action="https://formsubmit.co/shahnawaz6499@gmail.com"
+                  action="https://formsubmit.co/shahnawazkhan251200@gmail.com"
                   method="POST"
                   target="_blank"
                   className="space-y-4"
@@ -173,7 +173,7 @@ const ContactSection = () => {
                         required
                         value={formData.email}
                         onChange={handleInputChange}
-                        placeholder="shahnawaz6499@gmail.com"
+                        placeholder="shahnawazkhan251200@gmail.com"
                       />
                     </div>
                   </div>

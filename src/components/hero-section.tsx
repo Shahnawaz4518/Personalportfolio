@@ -52,7 +52,7 @@ const HeroSection = () => {
             transition={{ duration: 0.5, delay: 0.4 }}
             className="text-xl md:text-2xl text-muted-foreground mb-6"
           >
-            MERN Stack & Java Developer
+            Software Engineer at CWD Limited 
           </motion.h2>
 
           {/* Introduction */}
@@ -62,7 +62,7 @@ const HeroSection = () => {
             transition={{ duration: 0.5, delay: 0.6 }}
             className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed"
           >
-            Final-year Computer Engineering student with a passion for coding and innovation. 
+            Computer Engineering graduate with a passion for coding and innovation. 
             Specialized in MERN Stack development and Java programming, dedicated to solving 
             complex problems through analytical thinking and creativity with a strong ability 
             to adapt to new challenges.

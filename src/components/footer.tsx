@@ -70,7 +70,7 @@ const Footer = () => {
                 <span className="text-xl font-bold">Shahnawaz Khan</span>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Final-year Computer Engineering student passionate about MERN stack development, 
+                Computer Engineering graduate passionate about MERN stack development, 
                 coding, and innovation. Dedicated to solving complex problems through analytical thinking.
               </p>
               <div className="flex gap-2">

@@ -81,7 +81,7 @@ const AboutSection = () => {
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground leading-relaxed">
                   I am a Computer Engineering graduate from Lokmanya Tilak College of Engineering, Mumbai University,
-                  with a CGPA of 7.31/10. I am a highly motivated and results-driven developer with a strong passion
+                  with a CGPA of 7.3/10. I am a highly motivated and results-driven developer with a strong passion
                   for coding, problem-solving, and innovation.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
