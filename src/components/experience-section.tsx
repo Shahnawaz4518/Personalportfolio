@@ -4,7 +4,7 @@ import Image from "next/image"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, ChevronRight, Layers, Briefcase } from "lucide-react"
+import { Calendar, ChevronRight, Layers, Briefcase, ExternalLink } from "lucide-react"
 
 const projects = [
   {
@@ -103,7 +103,15 @@ const ExperienceSection = () => {
                 {/* Company Info */}
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <h3 className="text-2xl font-bold text-foreground">CWD Limited</h3>
+                    <a 
+                      href="https://www.cwdin.com/" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="group flex items-center gap-1.5"
+                    >
+                      <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">CWD Limited</h3>
+                      <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </a>
                     <Badge className="bg-green-500/15 text-green-600 dark:text-green-400 border-green-500/30 text-xs font-medium">
                       Current
                     </Badge>

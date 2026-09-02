@@ -9,12 +9,12 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
 import { useToast } from "@/hooks/use-toast"
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Github, 
-  Linkedin, 
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Linkedin,
   Twitter,
   MessageCircle,
   Send,
@@ -25,7 +25,7 @@ import {
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
+    email: "shahnawaz6499@gmail.com",
     subject: "",
     message: ""
   })
@@ -95,7 +95,7 @@ const ContactSection = () => {
     // We let the browser handle the native form submission to FormSubmit
     // This avoids all Vercel/Cloudflare API blocks and handles the activation natively
     setIsSubmitting(true)
-    
+
     toast({
       title: "Sending Message...",
       description: "You will be redirected securely to complete the submission.",
@@ -104,7 +104,7 @@ const ContactSection = () => {
 
     setTimeout(() => {
       setIsSubmitting(false)
-      setFormData({ name: "", email: "", subject: "", message: "" })
+      setFormData({ name: "", email: "shahnawaz6499@gmail.com", subject: "", message: "" })
     }, 2000)
   }
 
@@ -142,17 +142,17 @@ const ContactSection = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <form 
-                  onSubmit={handleSubmit} 
-                  action="https://formsubmit.co/shahnawaz6499@gmail.com" 
-                  method="POST" 
+                <form
+                  onSubmit={handleSubmit}
+                  action="https://formsubmit.co/shahnawaz6499@gmail.com"
+                  method="POST"
                   target="_blank"
                   className="space-y-4"
                 >
                   <input type="hidden" name="_subject" value="New Portfolio Contact Message" />
                   <input type="hidden" name="_captcha" value="false" />
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div>
+                  <div className="grid grid-cols-1 gap-4">
+                    <div className="space-y-2">
                       <Label htmlFor="name">Name *</Label>
                       <Input
                         id="name"
@@ -164,7 +164,7 @@ const ContactSection = () => {
                         placeholder="Shahnawaz Khan"
                       />
                     </div>
-                    <div>
+                    <div className="space-y-2">
                       <Label htmlFor="email">Email *</Label>
                       <Input
                         id="email"
@@ -177,7 +177,7 @@ const ContactSection = () => {
                       />
                     </div>
                   </div>
-                  <div>
+                  <div className="space-y-2">
                     <Label htmlFor="subject">Subject</Label>
                     <Input
                       id="subject"
@@ -188,7 +188,7 @@ const ContactSection = () => {
                       placeholder="Project Inquiry"
                     />
                   </div>
-                  <div>
+                  <div className="space-y-2">
                     <Label htmlFor="message">Message *</Label>
                     <Textarea
                       id="message"
@@ -308,7 +308,7 @@ const ContactSection = () => {
                   <Clock className="w-8 h-8 mx-auto mb-2 text-primary" />
                   <h4 className="font-semibold mb-1">Response Time</h4>
                   <p className="text-sm text-muted-foreground">
-                    I typically respond within 24-48 hours. For urgent matters, 
+                    I typically respond within 24-48 hours. For urgent matters,
                     please feel free to call or message me directly.
                   </p>
                 </div>
@@ -333,7 +333,7 @@ const ContactSection = () => {
                   <h3 className="text-xl font-semibold">Available for Work</h3>
                 </div>
                 <p className="text-muted-foreground mb-4">
-                  I'm currently available for freelance projects and full-time opportunities. 
+                  I'm currently available for freelance projects and full-time opportunities.
                   Let's discuss how we can work together!
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
