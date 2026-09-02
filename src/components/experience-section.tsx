@@ -10,7 +10,7 @@ const projects = [
   {
     id: 1,
     title: "Smart Meter Analytics Platform",
-    subtitle: "DLMS Meter",
+    subtitle: "Smart Meter",
     description:
       "Developed a real-time SLA Monitoring Dashboard using Angular 19, Tailwind CSS, and ECharts for tracking smart meter performance, availability, latency, and operational KPIs.",
     contributions: [

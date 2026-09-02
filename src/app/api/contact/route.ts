@@ -22,31 +22,39 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Create email content
-    const emailContent = `
-New Contact Form Submission
+    // Get domain from headers to pass to FormSubmit
+    const origin = request.headers.get('origin') || 'https://shahnawaz4518.vercel.app'
+    const referer = request.headers.get('referer') || 'https://shahnawaz4518.vercel.app/'
 
-Name: ${name}
-Email: ${email}
-${subject ? `Subject: ${subject}` : ''}
+    // Send email using FormSubmit for real-time immediate delivery
+    const formSubmitResponse = await fetch("https://formsubmit.co/ajax/shahnawaz6499@gmail.com", {
+      method: "POST",
+      headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Origin': origin,
+          'Referer': referer
+      },
+      body: JSON.stringify({
+          name: name,
+          email: email,
+          _subject: subject || 'New Contact Form Submission - Portfolio',
+          message: message,
+      })
+    });
 
-Message:
-${message}
+    const result = await formSubmitResponse.json();
 
----
-Sent from portfolio website contact form
-    `.trim()
+    if (!formSubmitResponse.ok || result.success === "false") {
+      // Forward the exact message from FormSubmit (like the Activation required message)
+      return NextResponse.json(
+        { error: result.message || 'Failed to send email via FormSubmit' },
+        { status: 400 }
+      )
+    }
 
-    // Send email using a simple approach - open mailto link
-    // This is a client-side solution that will open the user's email client
-    // In production, you should use a proper email service
-    
-    // For now, we'll return success and let the client handle the email sending
-    // The client will open a mailto link with the pre-filled content
-    
     return NextResponse.json({
-      message: 'Message prepared successfully',
-      mailtoLink: `mailto:shahnawaz6499@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Contact Form Message')}&body=${encodeURIComponent(emailContent)}`
+      message: 'Message sent successfully'
     })
   } catch (error) {
     console.error('Contact form error:', error)

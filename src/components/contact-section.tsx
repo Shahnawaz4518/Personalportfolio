@@ -107,12 +107,17 @@ const ContactSection = () => {
       const result = await response.json()
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to send message')
-      }
-
-      // Open email client with pre-filled message
-      if (result.mailtoLink) {
-        window.location.href = result.mailtoLink
+        // If it's the FormSubmit activation message, show a helpful instruction instead of an error
+        if (result.error && result.error.includes('Activation')) {
+          toast({
+            title: "Action Required (One-time setup)",
+            description: "FormSubmit sent an activation link to your email. Please click it to enable this form! (Check spam if not found)",
+            duration: 10000,
+          })
+          setIsSubmitting(false)
+          return
+        }
+        throw new Error(result.error || result.message || 'Failed to send message')
       }
 
       // Show success message
@@ -125,7 +130,11 @@ const ContactSection = () => {
       // Reset form
       setFormData({ name: "", email: "", subject: "", message: "" })
     } catch (error) {
-      console.error('Form submission error:', error)
+      // Do not log the specific FormSubmit activation to console as an error, it confuses the user
+      if (!(error instanceof Error && error.message.includes('Activation'))) {
+        console.error('Form submission error:', error)
+      }
+      
       toast({
         title: "Error",
         description: error instanceof Error ? error.message : "Failed to send message. Please try again.",
