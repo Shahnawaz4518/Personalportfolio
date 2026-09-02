@@ -91,59 +91,21 @@ const ContactSection = () => {
     }))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleSubmit = (e: React.FormEvent) => {
+    // We let the browser handle the native form submission to FormSubmit
+    // This avoids all Vercel/Cloudflare API blocks and handles the activation natively
     setIsSubmitting(true)
+    
+    toast({
+      title: "Sending Message...",
+      description: "You will be redirected securely to complete the submission.",
+      duration: 5000,
+    })
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      const result = await response.json()
-
-      if (!response.ok) {
-        // If it's the FormSubmit activation message, show a helpful instruction instead of an error
-        if (result.error && result.error.includes('Activation')) {
-          toast({
-            title: "Action Required (One-time setup)",
-            description: "FormSubmit sent an activation link to your email. Please click it to enable this form! (Check spam if not found)",
-            duration: 10000,
-          })
-          setIsSubmitting(false)
-          return
-        }
-        throw new Error(result.error || result.message || 'Failed to send message')
-      }
-
-      // Show success message
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
-        duration: 5000,
-      })
-      
-      // Reset form
-      setFormData({ name: "", email: "", subject: "", message: "" })
-    } catch (error) {
-      // Do not log the specific FormSubmit activation to console as an error, it confuses the user
-      if (!(error instanceof Error && error.message.includes('Activation'))) {
-        console.error('Form submission error:', error)
-      }
-      
-      toast({
-        title: "Error",
-        description: error instanceof Error ? error.message : "Failed to send message. Please try again.",
-        variant: "destructive",
-        duration: 5000,
-      })
-    } finally {
+    setTimeout(() => {
       setIsSubmitting(false)
-    }
+      setFormData({ name: "", email: "", subject: "", message: "" })
+    }, 2000)
   }
 
   return (
@@ -180,7 +142,15 @@ const ContactSection = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form 
+                  onSubmit={handleSubmit} 
+                  action="https://formsubmit.co/shahnawaz6499@gmail.com" 
+                  method="POST" 
+                  target="_blank"
+                  className="space-y-4"
+                >
+                  <input type="hidden" name="_subject" value="New Portfolio Contact Message" />
+                  <input type="hidden" name="_captcha" value="false" />
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="name">Name *</Label>
