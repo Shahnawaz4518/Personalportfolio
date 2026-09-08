@@ -22,39 +22,37 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Get domain from headers to pass to FormSubmit
-    const origin = request.headers.get('origin') || 'https://shahnawaz4518.vercel.app'
-    const referer = request.headers.get('referer') || 'https://shahnawaz4518.vercel.app/'
-
-    // Send email using FormSubmit for real-time immediate delivery
-    const formSubmitResponse = await fetch("https://formsubmit.co/ajax/shahnawaz6499@gmail.com", {
+    // Send email using Spring Boot backend
+    const backendResponse = await fetch("https://portfolio-backend-kzcg.onrender.com/api/v1/contact", {
       method: "POST",
-      headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Origin': origin,
-          'Referer': referer
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
       },
       body: JSON.stringify({
-          name: name,
-          email: email,
-          _subject: subject || 'New Contact Form Submission - Portfolio',
-          message: message,
+        name: name,
+        email: email,
+        subject: subject || 'New Contact Form Submission - Portfolio',
+        message: message,
       })
     });
 
-    const result = await formSubmitResponse.json();
+    let result;
+    try {
+      result = await backendResponse.json();
+    } catch (e) {
+      result = { message: 'Invalid response from backend server' };
+    }
 
-    if (!formSubmitResponse.ok || result.success === "false") {
-      // Forward the exact message from FormSubmit (like the Activation required message)
+    if (!backendResponse.ok || result.success === false) {
       return NextResponse.json(
-        { error: result.message || 'Failed to send email via FormSubmit' },
-        { status: 400 }
+        { error: result.message || 'Failed to send message via backend' },
+        { status: backendResponse.status || 400 }
       )
     }
 
     return NextResponse.json({
-      message: 'Message sent successfully'
+      message: result.message || 'Message sent successfully'
     })
   } catch (error) {
     console.error('Contact form error:', error)

@@ -3,6 +3,9 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  experimental: {
+    allowedDevOrigins: ["0.0.0.0", "localhost"],
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

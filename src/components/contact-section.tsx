@@ -91,21 +91,77 @@ const ContactSection = () => {
     }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    // We let the browser handle the native form submission to FormSubmit
-    // This avoids all Vercel/Cloudflare API blocks and handles the activation natively
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+
+    const messageLength = formData.message.trim().length;
+    if (messageLength < 10 || messageLength > 5000) {
+      toast({
+        title: "Validation Error",
+        description: "Message must be between 10 and 5000 characters.",
+        variant: "destructive",
+      })
+      return
+    }
+
     setIsSubmitting(true)
 
-    toast({
-      title: "Sending Message...",
-      description: "You will be redirected securely to complete the submission.",
-      duration: 5000,
-    })
+    try {
+      // Create a professional and attractive email body format
+      const formattedMessage = `
+🌟 New Message from Portfolio Website 🌟
+==================================================
 
-    setTimeout(() => {
+👤 Sender Details:
+--------------------------------------------------
+Name:    ${formData.name}
+Email:   ${formData.email}
+Subject: ${formData.subject || "No Subject Provided"}
+
+💬 Message Content:
+--------------------------------------------------
+${formData.message}
+
+==================================================
+🕒 Sent on: ${new Date().toLocaleString()}
+`.trim();
+
+      // Send through Next.js API route to handle CORS properly
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || "New Portfolio Contact Message",
+          message: formattedMessage,
+        }),
+      })
+
+      const result = await response.json().catch(() => ({ message: "Invalid response from server" }))
+
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || result.error || "Failed to send message")
+      }
+
+      toast({
+        title: "Success!",
+        description: "Your message has been sent successfully.",
+        duration: 5000,
+      })
+
+      setFormData({ name: "", email: "", subject: "", message: "" })
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: error instanceof Error ? error.message : "Failed to send message",
+        variant: "destructive",
+      })
+    } finally {
       setIsSubmitting(false)
-      setFormData({ name: "", email: "shahnawazkhan251200@gmail.com", subject: "", message: "" })
-    }, 2000)
+    }
   }
 
   return (
@@ -144,13 +200,8 @@ const ContactSection = () => {
               <CardContent>
                 <form
                   onSubmit={handleSubmit}
-                  action="https://formsubmit.co/shahnawazkhan251200@gmail.com"
-                  method="POST"
-                  target="_blank"
                   className="space-y-4"
                 >
-                  <input type="hidden" name="_subject" value="New Portfolio Contact Message" />
-                  <input type="hidden" name="_captcha" value="false" />
                   <div className="grid grid-cols-1 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name">Name *</Label>
@@ -194,6 +245,8 @@ const ContactSection = () => {
                       id="message"
                       name="message"
                       required
+                      minLength={10}
+                      maxLength={5000}
                       rows={5}
                       value={formData.message}
                       onChange={handleInputChange}
