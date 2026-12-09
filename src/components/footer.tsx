@@ -55,37 +55,38 @@ const Footer = () => {
     <footer className="bg-background border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
-        <div className="py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="py-10 sm:py-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Brand & Description */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
-              className="space-y-4"
+              className="space-y-4 min-w-0"
             >
               <div className="flex items-center gap-2">
-                <Code className="w-6 h-6 text-primary" />
-                <span className="text-xl font-bold">Shahnawaz Khan</span>
+                <Code className="w-6 h-6 text-primary shrink-0" />
+                <span className="text-lg sm:text-xl font-bold">Shahnawaz Khan</span>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 Computer Engineering graduate passionate about MERN stack development, 
                 coding, and innovation. Dedicated to solving complex problems through analytical thinking.
               </p>
               <div className="flex gap-2">
-                {socialLinks.map((social, index) => (
+                {socialLinks.map((social) => (
                   <Button
                     key={social.label}
                     variant="ghost"
-                    size="sm"
-                    className="rounded-full"
+                    size="icon"
+                    className="rounded-full h-10 w-10"
                     asChild
                   >
                     <a
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={social.label}
                       className="hover:text-primary transition-colors"
                     >
                       {social.icon}
@@ -101,15 +102,15 @@ const Footer = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
-              className="space-y-4"
+              className="space-y-4 min-w-0"
             >
               <h3 className="font-semibold text-foreground">Quick Links</h3>
-              <ul className="space-y-2">
-                {quickLinks.map((link, index) => (
+              <ul className="grid grid-cols-2 sm:grid-cols-1 gap-2">
+                {quickLinks.map((link) => (
                   <li key={link.name}>
                     <button
                       onClick={() => scrollToSection(link.href)}
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors text-left py-0.5"
                     >
                       {link.name}
                     </button>
@@ -124,14 +125,14 @@ const Footer = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               viewport={{ once: true }}
-              className="space-y-4"
+              className="space-y-4 min-w-0"
             >
               <h3 className="font-semibold text-foreground">Contact Info</h3>
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {contactInfo.map((contact, index) => (
-                  <li key={index} className="flex items-center gap-2">
-                    <span className="text-primary">{contact.icon}</span>
-                    <span className="text-sm text-muted-foreground">{contact.text}</span>
+                  <li key={index} className="flex items-start gap-2.5">
+                    <span className="text-primary shrink-0 mt-0.5">{contact.icon}</span>
+                    <span className="text-sm text-muted-foreground min-w-0 break-all sm:break-words">{contact.text}</span>
                   </li>
                 ))}
               </ul>
@@ -143,7 +144,7 @@ const Footer = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               viewport={{ once: true }}
-              className="space-y-4"
+              className="space-y-4 min-w-0"
             >
               <h3 className="font-semibold text-foreground">Let's Connect</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -153,16 +154,14 @@ const Footer = () => {
               <div className="space-y-2">
                 <Button
                   variant="outline"
-                  size="sm"
-                  className="w-full"
+                  className="w-full min-h-[40px]"
                   onClick={() => scrollToSection("#contact")}
                 >
                   Get In Touch
                 </Button>
                 <Button
                   variant="ghost"
-                  size="sm"
-                  className="w-full"
+                  className="w-full min-h-[40px]"
                   onClick={() => {
                     const link = document.createElement('a')
                     link.href = '/KhanShahnawazResume.pdf'
@@ -182,17 +181,17 @@ const Footer = () => {
 
         {/* Bottom Footer */}
         <div className="py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.4 }}
               viewport={{ once: true }}
-              className="flex items-center gap-2 text-sm text-muted-foreground"
+              className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-sm text-muted-foreground"
             >
               <span>© {currentYear} Shahnawaz Khan. All rights reserved.</span>
               <span className="hidden sm:inline">•</span>
-              <span className="hidden sm:inline flex items-center gap-1">
+              <span className="hidden sm:inline-flex items-center gap-1">
                 Made with <Heart className="w-4 h-4 text-red-500 fill-current" /> using Next.js
               </span>
             </motion.div>

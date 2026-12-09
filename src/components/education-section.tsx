@@ -79,19 +79,19 @@ const EducationSection = () => {
   ]
 
   return (
-    <section id="education" className="py-20">
+    <section id="education" className="py-12 sm:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-14 lg:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4">
             Education
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             My academic journey and continuous learning path in computer science and web development
           </p>
         </motion.div>
@@ -100,7 +100,7 @@ const EducationSection = () => {
           {/* Timeline Line */}
           <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-border h-full hidden lg:block"></div>
 
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-10 lg:space-y-12">
             {educationData.map((edu, index) => (
               <motion.div
                 key={edu.id}
@@ -116,14 +116,14 @@ const EducationSection = () => {
                 <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background hidden lg:block"></div>
 
                 {/* Education Card */}
-                <Card className={`hover:shadow-lg transition-shadow ${index % 2 === 0 ? 'lg:mr-auto' : 'lg:ml-auto lg:col-start-2'}`}>
+                <Card className={`w-full min-w-0 hover:shadow-lg transition-shadow ${index % 2 === 0 ? 'lg:mr-auto' : 'lg:ml-auto lg:col-start-2'}`}>
                   <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-center gap-2">
-                        <GraduationCap className="w-5 h-5 text-primary" />
-                        <CardTitle className="text-lg">{edu.degree}</CardTitle>
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                      <div className="flex items-start gap-2 min-w-0">
+                        <GraduationCap className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                        <CardTitle className="text-base sm:text-lg leading-snug">{edu.degree}</CardTitle>
                       </div>
-                      <Badge variant="outline" className="flex items-center gap-1">
+                      <Badge variant="outline" className="flex items-center gap-1 w-fit shrink-0">
                         <Calendar className="w-3 h-3" />
                         {edu.period}
                       </Badge>
@@ -131,18 +131,18 @@ const EducationSection = () => {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-muted-foreground">
-                        <BookOpen className="w-4 h-4" />
-                        <span className="font-medium">{edu.institution}</span>
+                      <div className="flex items-start gap-2 text-muted-foreground">
+                        <BookOpen className="w-4 h-4 shrink-0 mt-0.5" />
+                        <span className="font-medium text-sm sm:text-base">{edu.institution}</span>
                       </div>
                       <p className="text-sm text-muted-foreground">{edu.location}</p>
                       <div className="flex items-center gap-2">
-                        <Award className="w-4 h-4 text-primary" />
+                        <Award className="w-4 h-4 text-primary shrink-0" />
                         <span className="text-sm font-medium">{edu.gpa}</span>
                       </div>
                     </div>
 
-                    <p className="text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                       {edu.description}
                     </p>
 
@@ -152,7 +152,7 @@ const EducationSection = () => {
                         {edu.achievements.map((achievement, i) => (
                           <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
                             <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                            {achievement}
+                            <span>{achievement}</span>
                           </li>
                         ))}
                       </ul>
@@ -160,7 +160,7 @@ const EducationSection = () => {
 
                     <div>
                       <h4 className="font-semibold mb-2 text-sm">Relevant Coursework:</h4>
-                      <div className="flex flex-wrap gap-1">
+                      <div className="flex flex-wrap gap-1.5">
                         {edu.relevantCourses.map((course, i) => (
                           <Badge key={i} variant="secondary" className="text-xs">
                             {course}
@@ -172,7 +172,7 @@ const EducationSection = () => {
                 </Card>
 
                 {/* Empty space for timeline alignment */}
-                <div className={index % 2 === 0 ? 'lg:col-start-2' : 'lg:col-start-1'}></div>
+                <div className={`hidden lg:block ${index % 2 === 0 ? 'lg:col-start-2' : 'lg:col-start-1'}`}></div>
               </motion.div>
             ))}
           </div>
@@ -184,10 +184,10 @@ const EducationSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.8 }}
           viewport={{ once: true }}
-          className="mt-16"
+          className="mt-12 sm:mt-16"
         >
           <Card className="bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
-            <CardContent className="p-6">
+            <CardContent className="p-5 sm:p-6">
               <div className="text-center">
                 <h3 className="text-xl font-semibold mb-2">Continuous Learning</h3>
                 <p className="text-muted-foreground mb-4">

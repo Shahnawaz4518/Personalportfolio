@@ -57,7 +57,7 @@ const allTech = [
 
 const ExperienceSection = () => {
   return (
-    <section id="experience" className="py-20 bg-muted/10">
+    <section id="experience" className="py-12 sm:py-16 lg:py-20 bg-muted/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -66,12 +66,12 @@ const ExperienceSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-14 lg:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4">
             Professional Experience
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Building enterprise-grade web and mobile applications across IoT and FinTech domains.
           </p>
         </motion.div>
@@ -82,57 +82,59 @@ const ExperienceSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           viewport={{ once: true }}
-          className="mb-12"
+          className="mb-8 sm:mb-12"
         >
           <Card className="border-primary/30 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 overflow-hidden">
-            <CardContent className="p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-                {/* Company Logo */}
-                <div className="flex-shrink-0">
-                  <div className="w-20 h-20 rounded-2xl overflow-hidden border border-border shadow-md bg-white dark:bg-white/5">
-                    <Image
-                      src="/cwd-logo.svg"
-                      alt="CWD Limited Logo"
-                      width={80}
-                      height={80}
-                      className="w-full h-full object-contain p-1"
-                    />
+            <CardContent className="p-5 sm:p-6 lg:p-8">
+              <div className="flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-6">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 flex-1 min-w-0">
+                  {/* Company Logo */}
+                  <div className="flex-shrink-0">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-border shadow-md bg-white dark:bg-white/5">
+                      <Image
+                        src="/cwd-logo.svg"
+                        alt="CWD Limited Logo"
+                        width={80}
+                        height={80}
+                        className="w-full h-full object-contain p-1"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                {/* Company Info */}
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <a 
-                      href="https://www.cwdin.com/" 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="group flex items-center gap-1.5"
-                    >
-                      <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">CWD Limited</h3>
-                      <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                    </a>
-                    <Badge className="bg-green-500/15 text-green-600 dark:text-green-400 border-green-500/30 text-xs font-medium">
-                      Current
-                    </Badge>
-                    <Badge className="bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30 text-xs font-medium">
-                      Product-Based Company
-                    </Badge>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1.5 font-semibold text-foreground">
-                      <Briefcase className="w-4 h-4 text-primary" />
-                      Software Engineer
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4" />
-                      DEC 2025 – Present
-                    </span>
+                  {/* Company Info */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                      <a 
+                        href="https://www.cwdin.com/" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="group flex items-center gap-1.5"
+                      >
+                        <h3 className="text-xl sm:text-2xl font-bold text-foreground group-hover:text-primary transition-colors">CWD Limited</h3>
+                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                      </a>
+                      <Badge className="bg-green-500/15 text-green-600 dark:text-green-400 border-green-500/30 text-xs font-medium">
+                        Current
+                      </Badge>
+                      <Badge className="bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30 text-xs font-medium">
+                        Product-Based Company
+                      </Badge>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
+                      <span className="flex items-center gap-1.5 font-semibold text-foreground">
+                        <Briefcase className="w-4 h-4 text-primary shrink-0" />
+                        Software Engineer
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="w-4 h-4 shrink-0" />
+                        DEC 2025 – Present
+                      </span>
+                    </div>
                   </div>
                 </div>
 
                 {/* Short Description */}
-                <div className="sm:max-w-xs text-sm text-muted-foreground leading-relaxed">
+                <div className="lg:max-w-xs xl:max-w-sm text-sm text-muted-foreground leading-relaxed">
                   Focused on developing scalable UIs, secure authentication systems, analytics
                   dashboards, and high-performance backend services across IoT and FinTech domains.
                 </div>
@@ -142,7 +144,7 @@ const ExperienceSection = () => {
         </motion.div>
 
         {/* Product Cards */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-10 sm:mb-12">
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -150,12 +152,12 @@ const ExperienceSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 + index * 0.15 }}
               viewport={{ once: true }}
-              className="group"
+              className="group min-w-0"
             >
               <Card className="h-full flex flex-col hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/40 overflow-hidden">
 
                 {/* Product Image Banner */}
-                <div className="relative w-full h-64 overflow-hidden">
+                <div className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden">
                   {/* Accent gradient background */}
                   <div className={`absolute inset-0 bg-gradient-to-br ${project.accent}`} />
 
@@ -179,8 +181,8 @@ const ExperienceSection = () => {
                   <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-card via-card/60 to-transparent pointer-events-none" />
 
                   {/* Domain badge — top-right */}
-                  <div className="absolute top-3 right-3 z-10">
-                    <Badge variant="outline" className={`text-xs bg-background/85 backdrop-blur-sm border font-semibold shadow-md ${project.badge}`}>
+                  <div className="absolute top-3 right-3 z-10 max-w-[calc(100%-1.5rem)]">
+                    <Badge variant="outline" className={`text-xs bg-background/85 backdrop-blur-sm border font-semibold shadow-md max-w-full truncate ${project.badge}`}>
                       {project.domain}
                     </Badge>
                   </div>
@@ -209,7 +211,7 @@ const ExperienceSection = () => {
                   {/* Key Contributions */}
                   <div>
                     <h5 className="font-semibold text-sm mb-3 flex items-center gap-1.5">
-                      <ChevronRight className="w-4 h-4 text-primary" />
+                      <ChevronRight className="w-4 h-4 text-primary shrink-0" />
                       Key Contributions
                     </h5>
                     <ul className="space-y-2">
@@ -247,11 +249,11 @@ const ExperienceSection = () => {
           viewport={{ once: true }}
         >
           <Card className="bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
-            <CardContent className="p-8">
+            <CardContent className="p-5 sm:p-8">
               <div className="text-center">
                 <div className="flex items-center justify-center gap-2 mb-3">
-                  <Layers className="w-5 h-5 text-primary" />
-                  <h3 className="text-xl font-semibold">Full Technology Stack at CWD Limited</h3>
+                  <Layers className="w-5 h-5 text-primary shrink-0" />
+                  <h3 className="text-lg sm:text-xl font-semibold">Full Technology Stack at CWD Limited</h3>
                 </div>
                 <p className="text-muted-foreground mb-6 text-sm">
                   Enterprise technologies used across projects

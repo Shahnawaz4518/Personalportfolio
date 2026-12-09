@@ -165,35 +165,36 @@ ${formData.message}
   }
 
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-12 sm:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-14 lg:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4">
             Get In Touch
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Have a project in mind or want to collaborate? I'd love to hear from you!
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
+            className="min-w-0"
           >
             <Card className="h-full">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Send className="w-5 h-5" />
+                  <Send className="w-5 h-5 shrink-0" />
                   Send Me a Message
                 </CardTitle>
               </CardHeader>
@@ -202,8 +203,8 @@ ${formData.message}
                   onSubmit={handleSubmit}
                   className="space-y-4"
                 >
-                  <div className="grid grid-cols-1 gap-4">
-                    <div className="space-y-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
+                    <div className="space-y-2 min-w-0">
                       <Label htmlFor="name">Name *</Label>
                       <Input
                         id="name"
@@ -215,7 +216,7 @@ ${formData.message}
                         placeholder="Shahnawaz Khan"
                       />
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-2 min-w-0">
                       <Label htmlFor="email">Email *</Label>
                       <Input
                         id="email"
@@ -255,7 +256,7 @@ ${formData.message}
                   </div>
                   <Button
                     type="submit"
-                    className="w-full"
+                    className="w-full min-h-[44px]"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
@@ -281,7 +282,7 @@ ${formData.message}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
             viewport={{ once: true }}
-            className="space-y-6"
+            className="space-y-6 min-w-0"
           >
             {/* Contact Information */}
             <Card>
@@ -296,18 +297,18 @@ ${formData.message}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: 0.6 + index * 0.1 }}
                     viewport={{ once: true }}
-                    className="flex items-center gap-3"
+                    className="flex items-start sm:items-center gap-3"
                   >
-                    <div className="p-2 bg-primary/10 rounded-lg text-primary">
+                    <div className="p-2 bg-primary/10 rounded-lg text-primary shrink-0">
                       {info.icon}
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-muted-foreground">
                         {info.label}
                       </p>
                       <a
                         href={info.link}
-                        className="text-foreground hover:text-primary transition-colors"
+                        className="text-sm sm:text-base text-foreground hover:text-primary transition-colors break-all sm:break-words block"
                       >
                         {info.value}
                       </a>
@@ -323,7 +324,7 @@ ${formData.message}
                 <CardTitle>Connect With Me</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {socialLinks.map((social, index) => (
                     <motion.div
                       key={social.label}
@@ -331,10 +332,11 @@ ${formData.message}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: 0.8 + index * 0.1 }}
                       viewport={{ once: true }}
+                      className="min-w-0"
                     >
                       <Button
                         variant="outline"
-                        className="w-full justify-start gap-3"
+                        className="w-full justify-start gap-3 min-h-[44px]"
                         asChild
                       >
                         <a
@@ -344,8 +346,8 @@ ${formData.message}
                           className={`${social.color} transition-colors`}
                         >
                           {social.icon}
-                          {social.label}
-                          <ExternalLink className="w-4 h-4 ml-auto" />
+                          <span className="truncate">{social.label}</span>
+                          <ExternalLink className="w-4 h-4 ml-auto shrink-0" />
                         </a>
                       </Button>
                     </motion.div>
@@ -356,7 +358,7 @@ ${formData.message}
 
             {/* Response Time */}
             <Card className="bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
-              <CardContent className="p-4">
+              <CardContent className="p-4 sm:p-5">
                 <div className="text-center">
                   <Clock className="w-8 h-8 mx-auto mb-2 text-primary" />
                   <h4 className="font-semibold mb-1">Response Time</h4>
@@ -376,10 +378,10 @@ ${formData.message}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 1 }}
           viewport={{ once: true }}
-          className="mt-16"
+          className="mt-12 sm:mt-16"
         >
           <Card className="bg-gradient-to-r from-green-500/10 to-green-600/10 border-green-500/20">
-            <CardContent className="p-6">
+            <CardContent className="p-5 sm:p-6">
               <div className="text-center">
                 <div className="flex items-center justify-center gap-2 mb-4">
                   <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>

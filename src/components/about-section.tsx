@@ -23,53 +23,53 @@ const AboutSection = () => {
 
   const aboutCards = [
     {
-      icon: <Code className="w-8 h-8 text-primary" />,
+      icon: <Code className="w-7 h-7 sm:w-8 sm:h-8 text-primary shrink-0" />,
       title: "Clean Code",
       description: "Writing maintainable, efficient, and well-documented code following best practices."
     },
     {
-      icon: <Zap className="w-8 h-8 text-primary" />,
+      icon: <Zap className="w-7 h-7 sm:w-8 sm:h-8 text-primary shrink-0" />,
       title: "Performance",
       description: "Optimizing applications for speed, scalability, and exceptional user experience."
     },
     {
-      icon: <Target className="w-8 h-8 text-primary" />,
+      icon: <Target className="w-7 h-7 sm:w-8 sm:h-8 text-primary shrink-0" />,
       title: "Problem Solving",
       description: "Tackling complex challenges with analytical thinking and creative solutions."
     },
     {
-      icon: <Users className="w-8 h-8 text-primary" />,
+      icon: <Users className="w-7 h-7 sm:w-8 sm:h-8 text-primary shrink-0" />,
       title: "Team Player",
       description: "Collaborating effectively in agile environments and contributing to team success."
     }
   ]
 
   return (
-    <section id="about" className="py-20 bg-muted/20">
+    <section id="about" className="py-12 sm:py-16 lg:py-20 bg-muted/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-14 lg:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4">
             About Me
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Get to know me better - my skills, interests, and what drives me as a developer
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
           {/* Main About Content */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             viewport={{ once: true }}
-            className="lg:col-span-2"
+            className="lg:col-span-2 min-w-0"
           >
             <Card>
               <CardHeader>
@@ -160,14 +160,14 @@ const AboutSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
             viewport={{ once: true }}
-            className="space-y-6"
+            className="space-y-6 min-w-0"
           >
             <Card>
               <CardHeader>
                 <CardTitle>Career Goals</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-3 text-muted-foreground">
+                <ul className="space-y-3 text-sm sm:text-base text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
                     Become a proficient full-stack developer specializing in MERN technologies
@@ -189,7 +189,7 @@ const AboutSection = () => {
             </Card>
 
             {/* Values Cards */}
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
               {aboutCards.map((card, index) => (
                 <motion.div
                   key={card.title}
@@ -197,12 +197,13 @@ const AboutSection = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.6 + index * 0.1 }}
                   viewport={{ once: true }}
+                  className="min-w-0"
                 >
-                  <Card className="hover:shadow-lg transition-shadow">
+                  <Card className="h-full hover:shadow-lg transition-shadow">
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3">
                         {card.icon}
-                        <div>
+                        <div className="min-w-0">
                           <h4 className="font-semibold mb-1">{card.title}</h4>
                           <p className="text-sm text-muted-foreground">
                             {card.description}

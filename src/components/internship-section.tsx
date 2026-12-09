@@ -54,28 +54,28 @@ const InternshipSection = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.2 }}
       viewport={{ once: true }}
-      className="group"
+      className="group min-w-0"
     >
       <Card className="h-full flex flex-col hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/50">
         <CardHeader className="pb-4">
-          <div className="flex items-start justify-between">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Building className="w-5 h-5 text-primary" />
-                <CardTitle className="text-xl group-hover:text-primary transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+            <div className="space-y-2 min-w-0">
+              <div className="flex items-start gap-2">
+                <Building className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                <CardTitle className="text-lg sm:text-xl group-hover:text-primary transition-colors leading-snug">
                   {internship.company}
                 </CardTitle>
               </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Award className="w-4 h-4" />
+              <div className="flex items-center gap-2 text-sm sm:text-base text-muted-foreground">
+                <Award className="w-4 h-4 shrink-0" />
                 <span className="font-medium">{internship.position}</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Calendar className="w-4 h-4" />
-                {internship.period}
+                <Calendar className="w-4 h-4 shrink-0" />
+                <span>{internship.period}</span>
               </div>
             </div>
-            <Badge variant="outline" className="text-xs">
+            <Badge variant="outline" className="text-xs w-fit shrink-0">
               Internship
             </Badge>
           </div>
@@ -120,7 +120,7 @@ const InternshipSection = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <Button
                 size="sm"
-                className="flex items-center gap-2"
+                className="flex items-center justify-center gap-2 min-h-[40px]"
                 asChild
               >
                 <a
@@ -135,7 +135,7 @@ const InternshipSection = () => {
               <Button
                 variant="outline"
                 size="sm"
-                className="flex items-center gap-2"
+                className="flex items-center justify-center gap-2 min-h-[40px]"
                 asChild
               >
                 <a
@@ -151,7 +151,7 @@ const InternshipSection = () => {
             <Button
               variant="ghost"
               size="sm"
-              className="flex items-center gap-2 w-full"
+              className="flex items-center justify-center gap-2 w-full min-h-[40px]"
               asChild
             >
               <a
@@ -169,25 +169,25 @@ const InternshipSection = () => {
   )
 
   return (
-    <section id="internships" className="py-20 bg-muted/10">
+    <section id="internships" className="py-12 sm:py-16 lg:py-20 bg-muted/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-14 lg:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4">
             Internship Experience
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Professional experience gained through industry internships, working on real-world projects 
             and collaborating with experienced developers.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {internships.map((internship, index) => (
             <InternshipCard key={internship.id} internship={internship} index={index} />
           ))}
@@ -199,10 +199,10 @@ const InternshipSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
           viewport={{ once: true }}
-          className="mt-16"
+          className="mt-12 sm:mt-16"
         >
           <Card className="bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
-            <CardContent className="p-8">
+            <CardContent className="p-5 sm:p-8">
               <div className="text-center">
                 <h3 className="text-xl font-semibold mb-4">Skills Gained Through Internships</h3>
                 <p className="text-muted-foreground mb-6">
